@@ -55,7 +55,7 @@ f.innerHTML='<h3>'+t+' profile</h3>'+Q[t].map(([k,l,o])=>{const r=OPT.includes(k
 function send(e){e.preventDefault();const a=Object.fromEntries(new FormData(f));a.type=type;go.disabled=true;
 google.script.run.withSuccessHandler(()=>{f.hidden=true;done.hidden=false}).withFailureHandler(()=>{go.disabled=false;alert('Not sent. Check your connection and try again.')}).submit(a)}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')}
-function load(){out.textContent='Loading…';google.script.run.withFailureHandler(e=>out.textContent=e.message).withSuccessHandler(show).getResponses(code.value)}
+function load(){if(typeof google==='undefined'){out.textContent='Not connected. Admin only works from your deployed web app link (ending in /exec), not from this file.';return}out.textContent='Loading…';google.script.run.withFailureHandler(e=>out.textContent=e.message).withSuccessHandler(show).getResponses(code.value)}
 function show(d){const h=d[0],rows=d.slice(1),n=(k,v)=>rows.filter(r=>r[h.indexOf(k)]===v).length;
 out.innerHTML='<p><b>'+rows.length+' responses</b>: '+n('type','Retailer')+' retailers, '+n('type','Wholesaler')+' wholesalers. Would welcome: '+n('welcome','Yes')+' yes, '+n('welcome','Maybe')+' maybe, '+n('welcome','No')+' no.</p>'+
 rows.reverse().map(r=>'<details class="c"><summary>'+esc(r[2])+' ('+esc(r[1])+', '+esc(r[0])+')</summary>'+h.map((k,i)=>'<div><b>'+k+':</b> '+esc(r[i])+'</div>').join('')+'</details>').join('')}
