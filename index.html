@@ -1,0 +1,62 @@
+<!doctype html><html><head><base target="_top"><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--n:#2dffa8;--b:#38c8ff;--g:#ffc247;--t:#eef7f3;--m:#9db5ac;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:'Space Grotesk',system-ui,sans-serif;color:var(--t);background:radial-gradient(60% 40% at 10% 0,#0f6b4a88,transparent),radial-gradient(50% 40% at 100% 20%,#12508088,transparent),#050b0e}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background-image:linear-gradient(#ffffff0a 1px,transparent 1px),linear-gradient(90deg,#ffffff0a 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(#000,transparent)}
+header{padding:18px 20px;font-weight:700;letter-spacing:.18em;font-size:13px}header span{color:var(--n)}
+main,#pop{max-width:720px;margin:auto;padding:0 16px 40px}
+h1{font-size:clamp(34px,9vw,58px);line-height:1.02;margin:14px 0;letter-spacing:-.03em}h1 em{font-style:normal;background:linear-gradient(90deg,var(--n),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+p{color:var(--m)}h3{font-size:24px;margin:4px 0}svg{width:100%;height:auto;margin:6px 0}
+.flow{stroke-dasharray:6 8;animation:d 1.2s linear infinite}@keyframes d{to{stroke-dashoffset:-28}}
+.pulse{animation:u 2.4s ease-in-out infinite}@keyframes u{50%{opacity:.35}}
+.c{background:linear-gradient(145deg,#ffffff14,#ffffff05);border:1px solid #ffffff22;border-radius:20px;padding:20px;margin:12px 0;backdrop-filter:blur(14px);box-shadow:0 20px 50px #0007}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+button{font:inherit;font-weight:700;width:100%;border:0;border-radius:14px;padding:14px;margin-top:14px;cursor:pointer;color:#03150d;background:linear-gradient(90deg,var(--n),var(--b));transition:.2s}
+button:hover{transform:translateY(-2px);box-shadow:0 8px 30px #2dffa855}button:disabled{opacity:.5}
+.role{text-align:left;color:var(--t);background:#ffffff0d;border:1px solid #2dffa855;padding:20px}.role b{display:block;font-size:20px;color:var(--n)}.role.w{border-color:#ffc24766}.role.w b{color:var(--g)}.role small{font-weight:400;color:var(--m)}
+.ghost{background:none;border:1px solid #ffffff33;color:var(--m)}
+label{display:block;margin-top:18px;font-weight:500}input,select,textarea{font:inherit;width:100%;margin-top:7px;padding:13px;color:var(--t);background:#06141acc;border:1px solid #ffffff2b;border-radius:12px}
+textarea{min-height:90px}input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--n);outline-offset:1px}input[type=checkbox]{width:auto;accent-color:var(--n)}
+#bar{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--n),var(--b));transition:width .3s;z-index:2}
+details b{color:var(--b)}summary{cursor:pointer;font-weight:700}[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div id="bar"></div>
+<header><span>◆</span> BYINFORGH RESTOCK</header>
+<section id="pop"><h1>Restock smarter.<br><em>Never run out.</em></h1><p>We are designing a faster way for Koforidua businesses to get supplies. Tell us how you restock today. It takes about 5 minutes.</p>
+<svg viewBox="0 0 400 160" role="img" aria-label="Wholesaler to rider to your business"><path class="flow" d="M60 80H340" stroke="#38c8ff" stroke-width="2" fill="none"/><g transform="translate(60 80)"><circle r="44" fill="#ffc247" opacity=".12" class="pulse"/><circle r="32" fill="#08161b" stroke="#ffc247" stroke-width="2"/><g fill="none" stroke="#ffc247" stroke-width="2.5" stroke-linejoin="round"><path d="M-14-6 0-14 14-6V12H-14ZM-6 12V0H6V12"/></g><text y="64" text-anchor="middle" fill="#9db5ac" font-size="13">Wholesaler</text></g><g transform="translate(200 80)"><circle r="44" fill="#38c8ff" opacity=".12" class="pulse"/><circle r="32" fill="#08161b" stroke="#38c8ff" stroke-width="2"/><g fill="none" stroke="#38c8ff" stroke-width="2.5" stroke-linejoin="round"><circle cx="-10" cy="8" r="6"/><circle cx="11" cy="8" r="6"/><path d="M-10 8-2-4H8L11 8M3-11H8V-4"/></g><text y="64" text-anchor="middle" fill="#9db5ac" font-size="13">Rider</text></g><g transform="translate(340 80)"><circle r="44" fill="#2dffa8" opacity=".12" class="pulse"/><circle r="32" fill="#08161b" stroke="#2dffa8" stroke-width="2"/><g fill="none" stroke="#2dffa8" stroke-width="2.5" stroke-linejoin="round"><path d="M-14-4-10-13H10L14-4ZM-12-4V13H12V-4M-4 13V3H4V13"/></g><text y="64" text-anchor="middle" fill="#9db5ac" font-size="13">Your business</text></g></svg>
+<div class="roles"><button class="role" onclick="start('Retailer')"><b>I’m a business owner →</b><small>I buy supplies for my business</small></button><button class="role w" onclick="start('Wholesaler')"><b>I’m a wholesaler →</b><small>I supply other businesses</small></button></div>
+<button class="ghost" onclick="pop.hidden=true;admin.hidden=false">Admin access</button></section>
+<main>
+<form id="f" class="c" hidden onsubmit="send(event)"></form>
+<div id="done" class="c" hidden><h3>Thank you!</h3><p>Your answers have been received.</p><button onclick="location.reload()">New response</button></div>
+<div id="admin" class="c" hidden><h3>Admin</h3><input id="code" type="password" placeholder="Passcode"><button onclick="load()">View responses</button><div id="out"></div></div>
+</main>
+<script>
+const IND=['Barbershop','Hair salon','Restaurant','Food café','Pharmacy','Other'];
+const common=[['business','Business name'],['owner','Your name'],['phone','Phone / WhatsApp'],['industry','Industry',IND],['location','Area and landmark']];
+const Q={Retailer:[...common,
+['items','Which items do you reorder? Name them','long'],['frequency','How often, and how many items?',['Daily','Weekly','Monthly','Mixed']],
+['sources','Where do you normally buy these items?','long'],['costs','What does each item cost you?','long'],
+['delivery','Do you get delivery or do you pick up?',['Pick up','Delivery','Both']],['deliveryCost','Cost of delivery (GH₵)'],['pickupCost','Cost of picking up: transport and time'],
+['trust','Who do you trust most to buy from, and why?','long'],['bottleneck','What is the biggest bottleneck?','long'],['easier','What would make it easier?','long'],
+['welcome','Would you welcome a service where you just order and add what you need?',['Yes','Maybe','No']],['payment','How would you prefer to pay?',['Mobile Money','Cash','Either']]],
+Wholesaler:[...common,
+['items','What do you sell and keep in stock?','long'],['costs','Wholesale prices and minimum quantities','long'],['sources','Where does your stock come from?'],
+['frequency','How often could you update stock and prices?',['Daily','Weekly','Monthly']],['delivery','Do you deliver?',['No, pick up only','Yes','Sometimes']],['deliveryCost','Delivery charge (GH₵)'],
+['bottleneck','What is your biggest challenge with business customers?','long'],['easier','What would make supplying through us easier?','long'],
+['welcome','Would you list your products with us?',['Yes','Maybe','No']],['payment','Preferred payment',['Mobile Money','Cash','Either']]]};
+const OPT=['deliveryCost','pickupCost','trust'];
+let type;
+function start(t){type=t;pop.hidden=true;f.hidden=false;scrollTo(0,0);f.oninput=()=>{const r=[...f.querySelectorAll('[required]')];bar.style.width=100*r.filter(e=>e.type=='checkbox'?e.checked:e.value).length/r.length+'%'};
+f.innerHTML='<h3>'+t+' profile</h3>'+Q[t].map(([k,l,o])=>{const r=OPT.includes(k)?'':'required';return '<label>'+l+(r?'':' (optional)')+(Array.isArray(o)?'<select name="'+k+'" '+r+'><option value="">Choose…</option>'+o.map(x=>'<option>'+x+'</option>').join('')+'</select>':o?'<textarea name="'+k+'" maxlength="1000" '+r+'></textarea>':'<input name="'+k+'" maxlength="200" '+r+'>')+'</label>'}).join('')+
+'<label><input type="checkbox" name="followUp" value="Yes" style="width:auto"> BYINFORGH may contact me again</label><label><input type="checkbox" name="consent" value="Yes" required style="width:auto"> I agree BYINFORGH may store my answers to research and plan this service. I can ask for them to be deleted. Published case studies will not name me without my permission.</label><button id="go">Send answers</button>'}
+function send(e){e.preventDefault();const a=Object.fromEntries(new FormData(f));a.type=type;go.disabled=true;
+google.script.run.withSuccessHandler(()=>{f.hidden=true;done.hidden=false}).withFailureHandler(()=>{go.disabled=false;alert('Not sent. Check your connection and try again.')}).submit(a)}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')}
+function load(){out.textContent='Loading…';google.script.run.withFailureHandler(e=>out.textContent=e.message).withSuccessHandler(show).getResponses(code.value)}
+function show(d){const h=d[0],rows=d.slice(1),n=(k,v)=>rows.filter(r=>r[h.indexOf(k)]===v).length;
+out.innerHTML='<p><b>'+rows.length+' responses</b>: '+n('type','Retailer')+' retailers, '+n('type','Wholesaler')+' wholesalers. Would welcome: '+n('welcome','Yes')+' yes, '+n('welcome','Maybe')+' maybe, '+n('welcome','No')+' no.</p>'+
+rows.reverse().map(r=>'<details class="c"><summary>'+esc(r[2])+' ('+esc(r[1])+', '+esc(r[0])+')</summary>'+h.map((k,i)=>'<div><b>'+k+':</b> '+esc(r[i])+'</div>').join('')+'</details>').join('')}
+</script></body></html>
